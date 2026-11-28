@@ -318,6 +318,45 @@
                 transition: none;
             }
         }
+        .seating-image-wrapper img {
+    cursor: zoom-in;
+    transition: transform 0.2s ease;
+}
+
+.seating-image-wrapper img:hover {
+    transform: scale(1.01);
+}
+
+.seating-image-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(0, 0, 0, 0.94);
+    align-items: center;
+    justify-content: center;
+    padding: 45px 15px 20px;
+}
+
+.seating-image-modal img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    border-radius: 5px;
+}
+
+.seating-close {
+    position: absolute;
+    top: 12px;
+    right: 20px;
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 38px;
+    line-height: 1;
+    cursor: pointer;
+    z-index: 10000;
+}
     </style>
 </head>
 
@@ -454,7 +493,7 @@
 
                             <h5>Science</h5>
 
-                            <p>Convent</p>
+                            <p>CJM Students</p>
 
                             <div class="card-arrow">→</div>
 
@@ -512,19 +551,36 @@
 
 
                 <!-- SEATING IMAGE -->
-                <div id="seatingImageWrapper"
-                    class="seating-image-wrapper">
+               <div id="seatingImageWrapper" class="seating-image-wrapper">
 
-                    <img
-                        src="layout.png"
-                        alt="Class 7 Mathematics Seating Arrangement"
-                        id="seatingImage">
+    <img
+        src="layout.png"
+        alt="Seating Arrangement"
+        id="seatingImage"
+        onclick="openSeatingImage()"
+        style="cursor: zoom-in;">
 
-                    <p class="seating-caption">
-                       Seating Arrangement
-                    </p>
+    
 
-                </div>
+</div>
+
+<!-- FULL-SCREEN IMAGE VIEWER -->
+<div id="seatingImageModal"
+     class="seating-image-modal"
+     onclick="closeSeatingImage()">
+
+    <button class="seating-close"
+            type="button"
+            onclick="closeSeatingImage(); event.stopPropagation();">
+        &times;
+    </button>
+
+    <img id="zoomedSeatingImage"
+         src=""
+         alt="Enlarged Seating Arrangement"
+         onclick="event.stopPropagation()">
+
+</div>
 
 
                 <!-- CLASS 7 RESULT TABLE -->
@@ -620,7 +676,7 @@
 
                     <p><strong>Subject:</strong> COMPUTER</p>
 
-                    <p>St. CJM</p>
+                    <p>CJM Students</p>
 
                     <p><strong>Exam Date:</strong> 12.02.2025</p>
 
@@ -701,7 +757,7 @@
 
                     <p><strong>Subject:</strong> SCIENCE</p>
 
-                    <p>Convent</p>
+                    <p>CJM Students</p>
 
                 </div>
 
@@ -990,6 +1046,41 @@
 
         setInterval(updateIndiaTime, 1000);
 
+
+        function openSeatingImage() {
+
+    const originalImage = document.getElementById("seatingImage");
+    const zoomedImage = document.getElementById("zoomedSeatingImage");
+    const modal = document.getElementById("seatingImageModal");
+
+    if (!originalImage.src || !originalImage.getAttribute("src")) {
+        return;
+    }
+
+    zoomedImage.src = originalImage.src;
+    modal.style.display = "flex";
+
+    document.body.style.overflow = "hidden";
+}
+
+
+function closeSeatingImage() {
+
+    document.getElementById("seatingImageModal").style.display = "none";
+
+    document.body.style.overflow = "";
+
+}
+
+
+// Close using Escape key
+document.addEventListener("keydown", function(event) {
+
+    if (event.key === "Escape") {
+        closeSeatingImage();
+    }
+
+});
     </script>
 
 </body>
