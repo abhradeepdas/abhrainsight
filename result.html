@@ -23,7 +23,7 @@
             flex-direction: column;
         }
 
-        /* Navbar */
+        /* NAVBAR */
         .navbar {
             background: #ffffff;
             border-bottom: 1px solid #e8eaf0;
@@ -53,7 +53,7 @@
             white-space: nowrap;
         }
 
-        /* Main */
+        /* MAIN */
         main {
             flex: 1;
             padding: 35px 15px;
@@ -84,9 +84,10 @@
             margin-bottom: 30px;
         }
 
-        /* Selection cards */
+        /* RESULT SELECTION CARDS */
         .selection-card {
             height: 100%;
+            position: relative;
             border: 1px solid #e7eaf0;
             border-radius: 12px;
             padding: 22px 18px;
@@ -128,7 +129,34 @@
             margin-top: 16px;
         }
 
-        /* Result section */
+        /* NEW TAG */
+        .new-tag {
+            position: absolute;
+            top: 13px;
+            right: 13px;
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 0.7px;
+            color: #ffffff;
+            background: #0d6efd;
+            padding: 4px 8px;
+            border-radius: 20px;
+            animation: newPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes newPulse {
+            0%, 100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 0.78;
+                transform: scale(1.06);
+            }
+        }
+
+        /* RESULT SECTION */
         .result-section {
             display: none;
         }
@@ -186,7 +214,65 @@
             margin-top: 18px;
         }
 
-        /* Footer */
+        /* CLASS 7 ONLY: SEATING LAYOUT */
+        .seating-control {
+            max-width: 360px;
+            margin: 0 auto 20px;
+        }
+
+        .seating-control label {
+            font-size: 13px;
+            font-weight: 700;
+            color: #444;
+            margin-bottom: 7px;
+        }
+
+        .seating-image-wrapper {
+            display: none;
+            margin: 15px auto 25px;
+            padding: 12px;
+            background: #f8f9fb;
+            border: 1px solid #e6eaf0;
+            border-radius: 12px;
+            max-width: 850px;
+            text-align: center;
+        }
+
+        .seating-image-wrapper img {
+            width: 100%;
+            max-height: 650px;
+            object-fit: contain;
+            border-radius: 7px;
+        }
+
+        .seating-caption {
+            font-size: 12px;
+            color: #777;
+            margin-top: 9px;
+            margin-bottom: 0;
+        }
+
+        /* REQUEST PAPER BUTTON */
+        .request-btn {
+            background: #ffffff;
+            border: 1px solid #25a55b;
+            color: #188747;
+            border-radius: 6px;
+            padding: 6px 11px;
+            font-size: 12px;
+            font-weight: 600;
+            white-space: nowrap;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .request-btn:hover {
+            background: #25a55b;
+            color: #ffffff;
+        }
+
+        /* FOOTER */
         footer {
             background: #ffffff;
             border-top: 1px solid #e8eaf0;
@@ -216,6 +302,21 @@
             .clock {
                 font-size: 11px;
             }
+
+            .request-btn {
+                padding: 6px 8px;
+                font-size: 11px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .new-tag {
+                animation: none;
+            }
+
+            .selection-card {
+                transition: none;
+            }
         }
     </style>
 </head>
@@ -236,7 +337,9 @@
                 aria-controls="navbarContent"
                 aria-expanded="false"
                 aria-label="Toggle navigation">
+
                 <span class="navbar-toggler-icon"></span>
+
             </button>
 
             <div class="collapse navbar-collapse" id="navbarContent">
@@ -249,13 +352,18 @@
                         </a>
                     </li>
 
-                    
+                    <li class="nav-item">
+                        <a class="nav-link" href="practice.html">
+                            Exercise
+                        </a>
+                    </li>
 
                     <li class="nav-item ms-lg-3">
                         <span class="clock" id="indiaTime"></span>
                     </li>
 
                 </ul>
+
             </div>
         </div>
     </nav>
@@ -266,7 +374,7 @@
 
         <div class="main-card">
 
-            <!-- SELECTION PAGE -->
+            <!-- RESULT SELECTION -->
             <div id="selectionPage">
 
                 <h1 class="page-title">Student Result Portal</h1>
@@ -277,7 +385,28 @@
 
                 <div class="row g-3">
 
-                    <!-- FIRST CARD: ST. MARY ENGLISH SCHOOL -->
+                    <!-- CLASS 7 MATHEMATICS - FIRST CARD -->
+                    <div class="col-md-4 col-sm-6">
+
+                        <div class="selection-card"
+                            onclick="showResult('class7math')">
+
+                            <span class="new-tag">NEW</span>
+
+                            <div class="class-number">Class 7</div>
+
+                            <h5>Mathematics</h5>
+
+                            <p>CJM Students</p>
+
+                            <div class="card-arrow">→</div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- CLASS 6 COMPUTER - ST. MARY -->
                     <div class="col-md-4 col-sm-6">
 
                         <div class="selection-card"
@@ -287,7 +416,7 @@
 
                             <h5>Computer</h5>
 
-                            <p>St. Marry's English School</p>
+                            <p>St. Mary English School</p>
 
                             <div class="card-arrow">→</div>
 
@@ -296,7 +425,7 @@
                     </div>
 
 
-                    <!-- SECOND CARD: ST. CJM -->
+                    <!-- CLASS 6 COMPUTER - ST. CJM -->
                     <div class="col-md-4 col-sm-6">
 
                         <div class="selection-card"
@@ -315,7 +444,7 @@
                     </div>
 
 
-                    <!-- THIRD CARD: CONVENT -->
+                    <!-- CLASS 6 SCIENCE - CONVENT -->
                     <div class="col-md-4 col-sm-6">
 
                         <div class="selection-card"
@@ -337,12 +466,105 @@
             </div>
 
 
-            <!-- ST. MARY ENGLISH SCHOOL RESULT -->
+            <!-- ================================= -->
+            <!-- CLASS 7 MATHEMATICS RESULT ONLY -->
+            <!-- ================================= -->
+
+            <div id="class7math" class="result-section">
+
+                <button class="btn btn-outline-secondary btn-sm back-button"
+                    onclick="goBack()">
+
+                    ← Back to Results
+
+                </button>
+
+                <div class="result-header">
+
+                    <h3>Class 7 Result</h3>
+
+                    <p><strong>Subject:</strong> MATHEMATICS</p>
+
+                    <p>CJM Students</p>
+
+                    <p><strong>Exam Date:</strong> 21.11.2026</p>
+
+                </div>
+
+
+                <!-- SEATING LAYOUT DROPDOWN -->
+                <div class="seating-control">
+
+                    <label for="seatingView">
+                        View Seating Layout
+                    </label>
+
+                   <select id="seatingView"
+    class="form-select form-select-sm"
+    onchange="toggleSeatingLayout(this.value)">
+
+    <option value="show" selected>Seating Arrangement</option>
+    <option value="hide">Hide Layout</option>
+
+</select>
+
+                </div>
+
+
+                <!-- SEATING IMAGE -->
+                <div id="seatingImageWrapper"
+                    class="seating-image-wrapper">
+
+                    <img
+                        src="layout.png"
+                        alt="Class 7 Mathematics Seating Arrangement"
+                        id="seatingImage">
+
+                    <p class="seating-caption">
+                       Seating Arrangement
+                    </p>
+
+                </div>
+
+
+                <!-- CLASS 7 RESULT TABLE -->
+                <div class="table-responsive">
+
+                    <table class="table table-bordered table-hover result-table">
+
+                        <thead>
+
+                            <tr>
+                                <th width="10%">Rank</th>
+                                <th>Student Name</th>
+                                <th width="17%">Marks</th>
+                                <th width="25%">Paper</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="class7MathResultBody"></tbody>
+
+                    </table>
+
+                </div>
+
+                <p class="result-note">
+                    Results are arranged according to marks obtained.
+            
+                </p>
+
+            </div>
+
+
+            <!-- CLASS 6 COMPUTER - ST. MARY RESULT -->
             <div id="class6computer" class="result-section">
 
                 <button class="btn btn-outline-secondary btn-sm back-button"
                     onclick="goBack()">
+
                     ← Back to Results
+
                 </button>
 
                 <div class="result-header">
@@ -351,7 +573,7 @@
 
                     <p><strong>Subject:</strong> COMPUTER</p>
 
-                    <p>St. Marry's English School</p>
+                    <p>St. Mary English School</p>
 
                     <p><strong>Exam Date:</strong> 20/11/2026</p>
 
@@ -382,12 +604,14 @@
             </div>
 
 
-            <!-- ST. CJM RESULT -->
+            <!-- CLASS 6 COMPUTER - ST. CJM RESULT -->
             <div id="class5" class="result-section">
 
                 <button class="btn btn-outline-secondary btn-sm back-button"
                     onclick="goBack()">
+
                     ← Back to Results
+
                 </button>
 
                 <div class="result-header">
@@ -461,12 +685,14 @@
             </div>
 
 
-            <!-- CONVENT SCIENCE RESULT -->
+            <!-- CLASS 6 SCIENCE - CONVENT RESULT -->
             <div id="class6science" class="result-section">
 
                 <button class="btn btn-outline-secondary btn-sm back-button"
                     onclick="goBack()">
+
                     ← Back to Results
+
                 </button>
 
                 <div class="result-header">
@@ -505,7 +731,19 @@
 
     <script>
 
-        // CLASS 6 COMPUTER - ST. MARY ENGLISH SCHOOL
+        // =====================================
+        // WHATSAPP CONFIGURATION
+        // =====================================
+
+        // Replace this with your WhatsApp number.
+        // Include country code without + or spaces.
+        const whatsappNumber = "919735236265";
+
+
+        // =====================================
+        // CLASS 6 COMPUTER - ST. MARY
+        // =====================================
+
         const class6Students = [
             { name: "Susmit Sen", marks: 22 },
             { name: "Nidhi Saha", marks: 17 },
@@ -513,10 +751,28 @@
         ];
 
 
-        // LOAD CLASS 6 RESULT IN RANK ORDER
+        // =====================================
+        // CLASS 7 MATHEMATICS - CJM
+        // =====================================
+
+        const class7MathStudents = [
+            { name: "Samprikta Sarkar", marks: 28 },
+            { name: "Anisha Sadhukhan", marks: 6 },
+            { name: "Ahana Pal", marks: 6 },
+            { name: "Asmita Sil", marks: 28 },
+            { name: "Shreyash Biswas", marks: 16 },
+            { name: "Dhrubajyoti Muhuri", marks: 13 }
+        ];
+
+
+        // =====================================
+        // GENERATE CLASS 6 RESULT TABLE
+        // =====================================
+
         function loadClass6Result() {
 
-            const resultBody = document.getElementById("class6ResultBody");
+            const resultBody =
+                document.getElementById("class6ResultBody");
 
             resultBody.innerHTML = "";
 
@@ -543,7 +799,113 @@
         }
 
 
+        // =====================================
+        // GENERATE CLASS 7 MATHEMATICS RESULT
+        // =====================================
+
+        function loadClass7MathResult() {
+
+            const resultBody =
+                document.getElementById("class7MathResultBody");
+
+            resultBody.innerHTML = "";
+
+            const sortedStudents = [...class7MathStudents].sort(
+                (a, b) => b.marks - a.marks
+            );
+
+            sortedStudents.forEach((student, index) => {
+
+                const row = document.createElement("tr");
+
+                const requestButton = document.createElement("button");
+
+                requestButton.type = "button";
+                requestButton.className = "request-btn";
+                requestButton.textContent = "Request Paper";
+
+                requestButton.addEventListener("click", function () {
+                    requestStudentPaper(student.name);
+                });
+
+                const rankCell = document.createElement("td");
+
+                const rankBadge = document.createElement("span");
+                rankBadge.className = "rank-badge";
+                rankBadge.textContent = index + 1;
+
+                rankCell.appendChild(rankBadge);
+
+                const nameCell = document.createElement("td");
+                nameCell.textContent = student.name;
+
+                const marksCell = document.createElement("td");
+                marksCell.textContent = student.marks + " / 40";
+
+                const requestCell = document.createElement("td");
+                requestCell.appendChild(requestButton);
+
+                row.appendChild(rankCell);
+                row.appendChild(nameCell);
+                row.appendChild(marksCell);
+                row.appendChild(requestCell);
+
+                resultBody.appendChild(row);
+
+            });
+
+        }
+
+
+        // =====================================
+        // WHATSAPP PAPER REQUEST
+        // =====================================
+
+        function requestStudentPaper(studentName) {
+
+            const message =
+                `Hi, I want to show my child "${studentName}"'s paper.`;
+
+            const encodedMessage = encodeURIComponent(message);
+
+            const whatsappURL =
+                `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
+
+            window.open(
+                whatsappURL,
+                "_blank",
+                "noopener,noreferrer"
+            );
+
+        }
+
+
+        // =====================================
+        // CLASS 7 SEATING LAYOUT
+        // =====================================
+
+        function toggleSeatingLayout(value) {
+
+            const imageWrapper =
+                document.getElementById("seatingImageWrapper");
+
+            if (value === "show") {
+
+                imageWrapper.style.display = "block";
+
+            } else {
+
+                imageWrapper.style.display = "none";
+
+            }
+
+        }
+
+
+        // =====================================
         // SHOW SELECTED RESULT
+        // =====================================
+
         function showResult(resultId) {
 
             document.getElementById("selectionPage").style.display = "none";
@@ -552,7 +914,8 @@
                 section.style.display = "none";
             });
 
-            const selectedResult = document.getElementById(resultId);
+            const selectedResult =
+                document.getElementById(resultId);
 
             if (selectedResult) {
                 selectedResult.style.display = "block";
@@ -562,6 +925,16 @@
                 loadClass6Result();
             }
 
+            if (resultId === "class7math") {
+
+    loadClass7MathResult();
+
+    document.getElementById("seatingView").value = "show";
+
+    toggleSeatingLayout("show");
+
+}
+
             window.scrollTo({
                 top: 0,
                 behavior: "smooth"
@@ -570,7 +943,10 @@
         }
 
 
+        // =====================================
         // BACK TO RESULT SELECTION
+        // =====================================
+
         function goBack() {
 
             document.querySelectorAll(".result-section").forEach(section => {
@@ -587,7 +963,10 @@
         }
 
 
+        // =====================================
         // INDIAN STANDARD TIME CLOCK
+        // =====================================
+
         function updateIndiaTime() {
 
             const now = new Date();
