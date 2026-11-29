@@ -358,6 +358,58 @@
     cursor: pointer;
     z-index: 10000;
 }
+/* CLASS 7 MATHEMATICS TABLE ONLY */
+#class7math .result-table {
+    width: 100%;
+    table-layout: fixed;
+}
+
+#class7math .result-table th:nth-child(1),
+#class7math .result-table td:nth-child(1) {
+    width: 9%;
+    padding: 6px 3px;
+    text-align: center;
+}
+
+#class7math .result-table th:nth-child(2),
+#class7math .result-table td:nth-child(2) {
+    width: 43%;
+}
+
+#class7math .result-table th:nth-child(3),
+#class7math .result-table td:nth-child(3) {
+    width: 19%;
+    white-space: nowrap;
+    text-align: center;
+    padding: 6px 3px;
+}
+
+#class7math .result-table th:nth-child(4),
+#class7math .result-table td:nth-child(4) {
+    width: 29%;
+    white-space: nowrap;
+}
+
+@media (max-width: 576px) {
+    #class7math .result-table th,
+    #class7math .result-table td {
+        font-size: 11px;
+        padding: 7px 4px;
+    }
+
+    #class7math .rank-badge {
+        min-width: 23px;
+        padding: 4px 3px;
+        font-size: 11px;
+    }
+}
+
+
+
+
+
+
+
 
     </style>
 </head>
@@ -868,9 +920,17 @@
 
             resultBody.innerHTML = "";
 
-            const sortedStudents = [...class7MathStudents].sort(
-                (a, b) => b.marks - a.marks
-            );
+
+
+           const sortedStudents = [...class7MathStudents].sort((a, b) => {
+    if (b.marks !== a.marks) {
+        return b.marks - a.marks;
+    }
+
+    return a.name.localeCompare(b.name);
+});
+
+
 
             sortedStudents.forEach((student, index) => {
 
@@ -890,7 +950,17 @@
 
                 const rankBadge = document.createElement("span");
                 rankBadge.className = "rank-badge";
-                rankBadge.textContent = index + 1;
+               const rank = sortedStudents.findIndex(
+    s => s.marks === student.marks
+) + 1;
+
+rankBadge.textContent = rank;
+
+
+
+
+
+
 
                 rankCell.appendChild(rankBadge);
 
