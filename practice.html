@@ -5,8 +5,31 @@
 <title>Live Console | AbhraInsight</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
 <style>
-body{font-family:Arial,sans-serif;background:#fff;margin:0;padding:0;color:#333}
+body{font-family:Arial,sans-serif;background:#f5f7fb;margin:0;padding:0;color:#263247}
+main.container-fluid{max-width:1440px}
+.student-hero{background:linear-gradient(135deg,#ffffff,#f1f5ff);border:1px solid #e6ebf5;border-radius:18px;padding:26px 22px;margin-top:22px;box-shadow:0 5px 18px rgba(30,55,90,.04)}
+.student-hero h1{font-size:clamp(1.45rem,3vw,2rem);font-weight:700;letter-spacing:-.4px;color:#1f2d45;margin-bottom:8px}
+.student-hero p{color:#6b778c}
+.student-section{background:#fff;border:1px solid #e7ebf2;border-radius:16px;padding:18px;margin-bottom:18px;box-shadow:0 5px 18px rgba(30,55,90,.035)}
+.section-heading{font-size:1rem;font-weight:700;color:#34445d}
+.student-section .section-subtitle{font-size:.83rem;color:#8792a4;margin-top:3px}
+.student-section .room-toolbar{padding-bottom:13px;border-bottom:1px solid #edf0f5;margin-bottom:15px}
+#roomCount{background:#f2f5fa;padding:5px 10px;border-radius:20px;font-weight:600}
+#toggleRoomsBtn{border-radius:8px}
+#roomView{background:#fff;border:1px solid #e7ebf2;border-radius:16px;padding:18px;box-shadow:0 5px 18px rgba(30,55,90,.035)}
+#roomView .room-view-heading{padding-bottom:14px;border-bottom:1px solid #edf0f5;margin-bottom:16px}
+#activeRoomName{font-weight:700;color:#253650;font-size:1.25rem}
+.room-label{display:inline-flex;align-items:center;gap:6px;font-size:.72rem;font-weight:700;letter-spacing:.5px;color:#16845b;background:#eaf8f1;border-radius:20px;padding:5px 10px;margin-bottom:6px}
+.room-label:before{content:'';width:7px;height:7px;background:#20a56b;border-radius:50%}
+#studentView{margin:0;background:#111827;color:#d8f8ee;border:1px solid #273449;border-radius:12px;padding:18px;min-height:240px;max-height:560px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6;font-family:Consolas,Monaco,monospace;font-size:14px;box-shadow:inset 0 1px 5px rgba(0,0,0,.2)}
+#imageBox img{background:#f8fafc;border:1px solid #e8edf4;padding:5px}
+.viewer-toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.viewer-caption{font-size:.82rem;font-weight:600;color:#68768b}
+#copyCodeBtn{border-radius:8px}
+#copyCodeBtn:disabled{opacity:.45}
+.note{font-size:.82rem;color:#778397;margin-top:12px;padding:9px 12px;background:#f7f9fc;border-radius:9px}
 h1{text-align:center}
 .navbar-brand img{width:150px;height:auto}
 .navbar{box-shadow:0 2px 4px rgba(0,0,0,.1)}
@@ -16,10 +39,10 @@ pre{background:#111;color:#2EFFFF;padding:15px;white-space:pre;max-height:400px;
 #teacherPanel{display:none;margin:25px auto;max-width:1400px}
 .practice-card{margin-top:40px}
 .practice-card .card{max-width:600px;margin:auto;box-shadow:0 4px 10px rgba(0,0,0,.1)}
-.room-card{border:1px solid #e5e7eb;border-radius:12px;transition:.2s;cursor:pointer;height:100%}
-.room-card:hover{border-color:#9bbcf5;box-shadow:0 5px 16px rgba(0,0,0,.07);transform:translateY(-2px)}
-.room-card.active{border:2px solid #0d6efd;background:#f8fbff}
-.room-card .card-body{padding:18px}
+.room-card{border:1px solid #e5eaf1;border-radius:13px;transition:.2s;cursor:pointer;height:100%;background:#fff}
+.room-card:hover{border-color:#9bbcf5;box-shadow:0 8px 22px rgba(35,75,130,.09);transform:translateY(-2px)}
+.room-card.active{border:2px solid #3978df;background:#f5f9ff;box-shadow:0 5px 16px rgba(45,105,205,.10)}
+.room-card .card-body{padding:17px}.room-card .badge{font-weight:600;border:1px solid #e7ebf2;color:#738096!important;background:#f8fafc!important}.room-card.active .badge{background:#e7f0ff!important;color:#2864bd!important;border-color:#d6e5ff}
 .room-title{font-weight:600;font-size:1.05rem;overflow-wrap:anywhere}
 .room-status{font-size:.82rem;color:#6c757d}
 #viewer{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px;align-items:start}
@@ -35,17 +58,21 @@ pre{background:#111;color:#2EFFFF;padding:15px;white-space:pre;max-height:400px;
 #roomView{display:none}
 .empty-state{border:1px dashed #ced4da;border-radius:12px;padding:28px;text-align:center;color:#6c757d}
 @media(max-width:768px){
+  .student-hero{padding:22px 14px;border-radius:14px}
+  .student-section,#roomView{padding:14px;border-radius:13px}
   #viewer{grid-template-columns:1fr;gap:12px}
-  pre{max-height:350px}
+  #studentView{max-height:400px;min-height:200px;padding:14px;font-size:13px}
   #imageBox img{max-height:420px}
 }
 </style>
 </head>
 <body>
+
 <nav class="navbar navbar-expand-lg navbar-light bg-light sticky-top">
   <div class="container-fluid">
     <a class="navbar-brand" href="#"><img src="my_logo.png" alt="Logo"></a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+      aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
     </button>
     <div class="collapse navbar-collapse" id="navbarNav">
@@ -56,46 +83,57 @@ pre{background:#111;color:#2EFFFF;padding:15px;white-space:pre;max-height:400px;
     </div>
   </div>
 </nav>
+
 <main class="container-fluid px-3 px-md-4">
-  <div class="py-4">
+  <div class="student-hero text-center">
+    <div class="small text-primary fw-semibold mb-2">ABHRAINSIGHT • STUDENT WORKSPACE</div>
     <h1>📡 Live Console</h1>
-    <p class="text-center text-muted mb-0">Select your class or room to view the live work.</p>
+    <p class="mb-0">Choose your class or room to view the latest code, tasks and shared images.</p>
   </div>
-  <section class="mb-4">
-    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
-      <h5 class="mb-0">Available Rooms</h5>
+
+  <section class="student-section mt-4">
+    <div class="room-toolbar d-flex justify-content-between align-items-center flex-wrap gap-2">
+      <div><h5 class="section-heading mb-0">Your Rooms</h5><div class="section-subtitle">Select a room to open its live classroom feed.</div></div>
       <div class="d-flex align-items-center gap-2">
         <span id="roomCount" class="small text-muted">Loading rooms...</span>
-        <button id="toggleRoomsBtn" type="button" class="btn btn-sm btn-outline-secondary" aria-expanded="true" aria-controls="roomList">Hide rooms</button>
+        <button id="toggleRoomsBtn" type="button" class="btn btn-sm btn-outline-secondary"
+          aria-expanded="true" aria-controls="roomList">Hide rooms</button>
       </div>
     </div>
     <div id="roomList" class="row g-3">
       <div class="col-12"><div class="empty-state">Loading available rooms...</div></div>
     </div>
   </section>
+
   <section id="roomView" class="mb-4">
-    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
-      <div><div class="small text-muted">CURRENT ROOM</div><h4 id="activeRoomName" class="mb-0"></h4></div>
-      <button id="backToRoomsBtn" class="btn btn-sm btn-outline-secondary">All Rooms</button>
+    <div class="room-view-heading d-flex justify-content-between align-items-center flex-wrap gap-2">
+      <div><div class="room-label">LIVE ROOM</div><h4 id="activeRoomName" class="mb-0"></h4></div>
+      <button id="backToRoomsBtn" class="btn btn-sm btn-outline-secondary">← All Rooms</button>
     </div>
-    <hr>
+    <div class="viewer-toolbar"><span class="viewer-caption">TEACHER'S LIVE CONTENT</span><button id="copyCodeBtn" type="button" class="btn btn-sm btn-outline-primary" disabled>Copy code</button></div>
     <div id="viewer" class="no-image">
       <pre id="studentView">-- Waiting for teacher --</pre>
       <div id="imageBox"></div>
     </div>
-    <div class="note">Students can directly copy from the box.</div>
+    <div class="note">Tip: Use <b>Copy code</b> to copy the shared text. Tap the image to view it full screen.</div>
   </section>
+
   <section id="teacherPanel">
     <hr>
     <h5>Teacher Control Panel</h5>
-    <div class="alert alert-light border small mb-3">Create separate rooms for each class or student. Select a room before sending code or images.</div>
+    <div class="alert alert-light border small mb-3">
+      Create separate rooms for each class or student. Select a room before sending code or images.
+    </div>
     <div class="row g-2 align-items-end">
       <div class="col-md-8">
         <label for="newRoomName" class="form-label">New room name</label>
         <input type="text" id="newRoomName" class="form-control" maxlength="50" placeholder="Example: Class 6 / Java Batch / Student name">
       </div>
-      <div class="col-md-4"><button id="createRoomBtn" class="btn btn-success w-100">＋ Create Room</button></div>
+      <div class="col-md-4">
+        <button id="createRoomBtn" class="btn btn-success w-100">＋ Create Room</button>
+      </div>
     </div>
+
     <div id="teacherTools" style="display:none">
       <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
         <h6 class="mb-0">Sending to: <span id="teacherRoomName" class="text-primary"></span></h6>
@@ -114,7 +152,12 @@ pre{background:#111;color:#2EFFFF;padding:15px;white-space:pre;max-height:400px;
     <p id="teacherHint" class="small text-muted mt-3 mb-0">Create or select a room to enable the sending controls.</p>
   </section>
 </main>
-<div id="imgModal"><span id="closeModal">&times;</span><img id="modalImg" alt="fullscreen image"></div>
+
+<div id="imgModal">
+  <span id="closeModal">&times;</span>
+  <img id="modalImg" alt="fullscreen image">
+</div>
+
 <div class="container practice-card">
   <div class="card">
     <div class="card-header bg-primary text-white text-center">Code Exercise Practice</div>
@@ -125,6 +168,7 @@ pre{background:#111;color:#2EFFFF;padding:15px;white-space:pre;max-height:400px;
     </div>
   </div>
 </div>
+
 <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
 <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
 <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
@@ -136,8 +180,10 @@ window.addEventListener('DOMContentLoaded', () => {
   let activeImageRef = null;
   let codeListener = null;
   let imageListener = null;
+
   const params = new URLSearchParams(window.location.search);
   const mode = params.get('mode');
+
   const teacherPanel = document.getElementById('teacherPanel');
   const roomList = document.getElementById('roomList');
   const roomCount = document.getElementById('roomCount');
@@ -153,8 +199,8 @@ window.addEventListener('DOMContentLoaded', () => {
   const imageInput = document.getElementById('imageInput');
   const modal = document.getElementById('imgModal');
   const modalImg = document.getElementById('modalImg');
+
   const firebaseConfig = {
-    
     apiKey: "AIzaSyCXvOf33UCFWjR2PBZe2d76hFEkv_5TgmU",
     authDomain: "codebroadcast.firebaseapp.com",
     databaseURL: "https://codebroadcast-default-rtdb.asia-southeast1.firebasedatabase.app",
@@ -162,20 +208,17 @@ window.addEventListener('DOMContentLoaded', () => {
     messagingSenderId: "648763851186",
     appId: "1:648763851186:web:f96a13c046d13f091ce4ab"
   };
+
   if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
   const auth = firebase.auth();
   const roomsRef = firebase.database().ref('rooms');
-  const TEACHER_EMAIL = 'abhradeepdas75@gmail.com';
-  const TEACHER_UID = 'rjwg8nHP9ASVF9vsuUzuWNprxj23';
-  const TEACHER_PIN_HASH = 'ecdb693d9b62b5b369eee8cdef4959d57f0a505765b0fe268b0ff12ced3daab4';
 
-  async function verifyTeacherPin(pin) {
-    const data = new TextEncoder().encode(pin);
-    const hashBuffer = await crypto.subtle.digest('SHA-256', data);
-    const hashArray = Array.from(new Uint8Array(hashBuffer));
-    const hash = hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
-    return hash === TEACHER_PIN_HASH;
-  }
+  // Teacher identity must match the UID in Firebase Realtime Database Rules.
+  const TEACHER_EMAIL = 'abhradeepdas75@gmail.com';
+  const TEACHER_UID = 'Vc0yDEGUljaZFlLECL6BoZCDq8C3';
+  // This PIN is an extra screen lock. Firebase Auth + Database Rules provide
+  // the actual database security; a PIN stored in browser code is not secret.
+  const TEACHER_PIN = '4321ab';
 
   function openTeacherPanel() {
     isTeacher = true;
@@ -184,16 +227,16 @@ window.addEventListener('DOMContentLoaded', () => {
     renderRooms();
   }
 
+  // Teacher mode: PIN each visit, then use the saved Firebase Auth session.
+  // Email/password is requested only when no authorised Firebase session exists.
   if (mode === 'teacher') {
     (async () => {
       const enteredPin = prompt('Enter teacher PIN:');
-      let pinValid = false;
-      try { pinValid = enteredPin !== null && await verifyTeacherPin(enteredPin); }
-      catch (error) { console.error(error); }
-      if (!pinValid) {
+      if (enteredPin !== TEACHER_PIN) {
         alert('Incorrect PIN. Teacher access denied.');
         return;
       }
+
       try {
         await auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
         const user = await new Promise(resolve => {
@@ -202,47 +245,58 @@ window.addEventListener('DOMContentLoaded', () => {
             resolve(currentUser);
           });
         });
+
         if (user && user.uid === TEACHER_UID) {
           openTeacherPanel();
           return;
         }
+
         if (user) await auth.signOut();
+
         const password = prompt('First-time sign-in: enter your Firebase teacher account password:');
         if (!password) {
           alert('Teacher sign-in cancelled. No database access was granted.');
           return;
         }
+
         const credential = await auth.signInWithEmailAndPassword(TEACHER_EMAIL, password);
         if (!credential.user || credential.user.uid !== TEACHER_UID) {
           await auth.signOut();
           alert('This Firebase account is not authorised as the teacher.');
           return;
         }
+
         openTeacherPanel();
       } catch (err) {
         console.error('Teacher authentication error:', err);
-      alert(
-  'Teacher sign-in failed!\n\n' +
-  'Error Code: ' + (err.code || 'Unknown') + '\n' +
-  'Message: ' + (err.message || 'Check Firebase Authentication setup.')
-);
+        alert('Teacher sign-in failed: ' + (err.message || 'Check Firebase Authentication setup.'));
       }
     })();
   }
 
   function safeRoomId(name) {
-    return name.trim().toLowerCase().replace(/[.#$[\]/]/g, '').replace(/\s+/g, '-')
-      .replace(/[^a-z0-9_-]/g, '').replace(/-+/g, '-').replace(/^-|-$/g, '').slice(0, 50);
+    return name.trim().toLowerCase()
+      .replace(/[.#$[\]/]/g, '')
+      .replace(/\s+/g, '-')
+      .replace(/[^a-z0-9_-]/g, '')
+      .replace(/-+/g, '-')
+      .replace(/^-|-$/g, '')
+      .slice(0, 50);
   }
+
   function escapeHtml(value) {
-    return String(value).replace(/[&<>"']/g, ch => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'})[ch]);
+    return String(value).replace(/[&<>"']/g, ch => ({
+      '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
+    })[ch]);
   }
+
   function detachRoomListeners() {
     if (activeCodeRef && codeListener) activeCodeRef.off('value', codeListener);
     if (activeImageRef && imageListener) activeImageRef.off('value', imageListener);
     activeCodeRef = activeImageRef = null;
     codeListener = imageListener = null;
   }
+
   function openRoom(roomId, roomName) {
     detachRoomListeners();
     activeRoomId = roomId;
@@ -254,23 +308,35 @@ window.addEventListener('DOMContentLoaded', () => {
     studentView.textContent = '-- Waiting for teacher --';
     imageBox.innerHTML = '';
     viewer.classList.add('no-image');
+
     activeCodeRef = roomsRef.child(roomId).child('livecode');
     activeImageRef = roomsRef.child(roomId).child('image');
+
     codeListener = snap => {
       const data = snap.val();
       studentView.textContent = data && data.text ? data.text : '-- Waiting for teacher --';
+      const copyBtn = document.getElementById('copyCodeBtn');
+      copyBtn.disabled = !(data && data.text);
+      copyBtn.textContent = 'Copy code';
     };
     imageListener = snap => {
       const data = snap.val();
       imageBox.innerHTML = '';
-      if (!data || !data.data) { viewer.classList.add('no-image'); return; }
+      if (!data || !data.data) {
+        viewer.classList.add('no-image');
+        return;
+      }
       viewer.classList.remove('no-image');
       const img = document.createElement('img');
       img.src = data.data;
       img.alt = 'Shared image';
-      img.addEventListener('click', () => { modalImg.src = data.data; modal.style.display = 'flex'; });
+      img.addEventListener('click', () => {
+        modalImg.src = data.data;
+        modal.style.display = 'flex';
+      });
       imageBox.appendChild(img);
     };
+
     activeCodeRef.on('value', codeListener, err => {
       console.error(err);
       studentView.textContent = 'Unable to load this room. Check Firebase Database Rules.';
@@ -279,19 +345,23 @@ window.addEventListener('DOMContentLoaded', () => {
       console.error(err);
       imageBox.innerHTML = '<p class="text-danger small">Unable to load image.</p>';
     });
+
     document.getElementById('roomView').scrollIntoView({behavior:'smooth', block:'start'});
     renderRooms();
   }
+
   function renderRooms() {
     roomsRef.once('value').then(snapshot => {
       const rooms = snapshot.val() || {};
       const entries = Object.entries(rooms).filter(([, room]) => room && room.name);
       roomCount.textContent = entries.length + (entries.length === 1 ? ' room' : ' rooms');
       roomList.innerHTML = '';
+
       if (!entries.length) {
         roomList.innerHTML = '<div class="col-12"><div class="empty-state">No rooms have been created yet.</div></div>';
         return;
       }
+
       entries.sort((a,b) => String(a[1].name).localeCompare(String(b[1].name)));
       entries.forEach(([id, room]) => {
         const col = document.createElement('div');
@@ -300,10 +370,19 @@ window.addEventListener('DOMContentLoaded', () => {
         card.className = 'card room-card' + (id === activeRoomId ? ' active' : '');
         card.tabIndex = 0;
         card.setAttribute('role', 'button');
-        card.innerHTML = `<div class="card-body"><div class="d-flex justify-content-between align-items-start gap-2"><div class="room-title">${escapeHtml(room.name)}</div><span class="badge text-bg-light">Room</span></div><div class="room-status mt-2">Open live console →</div></div>`;
+        card.innerHTML = `<div class="card-body">
+          <div class="d-flex justify-content-between align-items-start gap-2">
+            <div class="room-title">${escapeHtml(room.name)}</div>
+            <span class="badge text-bg-light">Room</span>
+          </div>
+          <div class="room-status mt-2">Open live console →</div>
+        </div>`;
         card.addEventListener('click', () => openRoom(id, room.name));
         card.addEventListener('keydown', e => {
-          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openRoom(id, room.name); }
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openRoom(id, room.name);
+          }
         });
         col.appendChild(card);
         roomList.appendChild(col);
@@ -314,6 +393,8 @@ window.addEventListener('DOMContentLoaded', () => {
       roomList.innerHTML = '<div class="col-12"><div class="empty-state text-danger">Could not load rooms. Check your Firebase Realtime Database Rules and connection.</div></div>';
     });
   }
+
+  // Keep room cards updated when rooms are created/deleted elsewhere.
   roomsRef.on('value', () => renderRooms());
 
   document.getElementById('createRoomBtn').addEventListener('click', async () => {
@@ -325,12 +406,21 @@ window.addEventListener('DOMContentLoaded', () => {
     try {
       const existing = await roomsRef.child(id).once('value');
       if (existing.exists()) return alert('A room with this name already exists. Choose another name.');
-      await roomsRef.child(id).set({name, livecode:{text:''}, image:{data:''}, createdAt:firebase.database.ServerValue.TIMESTAMP});
+      await roomsRef.child(id).set({
+        name: name,
+        livecode: { text: '' },
+        image: { data: '' },
+        createdAt: firebase.database.ServerValue.TIMESTAMP
+      });
       document.getElementById('newRoomName').value = '';
       openRoom(id, name);
       renderRooms();
-    } catch (err) { console.error(err); alert('Room could not be created: ' + err.message); }
+    } catch (err) {
+      console.error(err);
+      alert('Room could not be created: ' + err.message);
+    }
   });
+
   document.getElementById('sendBtn').addEventListener('click', async () => {
     if (!isTeacher) return alert('Not in teacher mode');
     if (!activeRoomId || !activeCodeRef) return alert('Select a room first.');
@@ -339,11 +429,14 @@ window.addEventListener('DOMContentLoaded', () => {
     try {
       await activeCodeRef.transaction(oldVal => {
         const oldText = oldVal && oldVal.text ? oldVal.text : '';
-        return {text:oldText ? oldText + '\n\n' + newText : newText};
+        return {text: oldText ? oldText + '\\n\\n' + newText : newText};
       });
       teacherBox.value = '';
-    } catch (err) { alert('Could not send: ' + err.message); }
+    } catch (err) {
+      alert('Could not send: ' + err.message);
+    }
   });
+
   document.getElementById('clearBtn').addEventListener('click', async () => {
     if (!isTeacher || !activeCodeRef) return;
     if (confirm('Clear code for this room only?')) {
@@ -351,24 +444,33 @@ window.addEventListener('DOMContentLoaded', () => {
       catch (err) { alert('Could not clear code: ' + err.message); }
     }
   });
+
   document.getElementById('sendImageBtn').addEventListener('click', () => {
     if (!isTeacher) return alert('Not in teacher mode');
     if (!activeRoomId || !activeImageRef) return alert('Select a room first.');
     if (!imageInput.files[0]) return alert('Select PNG or JPG');
     const file = imageInput.files[0];
     const maxSize = 2.5 * 1024 * 1024;
-    if (file.size > maxSize) { alert('Image too large. Max allowed size is 2.5 MB.'); imageInput.value = ''; return; }
+    if (file.size > maxSize) {
+      alert('Image too large. Max allowed size is 2.5 MB.');
+      imageInput.value = '';
+      return;
+    }
     const reader = new FileReader();
     reader.onload = async e => {
       try {
         await activeImageRef.set({data:e.target.result});
         imageInput.value = '';
         alert('Image sent to ' + activeRoomName.textContent + ' ✔');
-      } catch (err) { console.error(err); alert('Upload failed: ' + err.message); }
+      } catch (err) {
+        console.error(err);
+        alert('Upload failed: ' + err.message);
+      }
     };
     reader.onerror = () => alert('Could not read the selected image.');
     reader.readAsDataURL(file);
   });
+
   document.getElementById('clearImageBtn').addEventListener('click', async () => {
     if (!isTeacher || !activeImageRef) return;
     if (confirm('Remove image from this room only?')) {
@@ -376,6 +478,7 @@ window.addEventListener('DOMContentLoaded', () => {
       catch (err) { alert('Could not clear image: ' + err.message); }
     }
   });
+
   document.getElementById('deleteRoomBtn').addEventListener('click', async () => {
     if (!isTeacher || !activeRoomId) return;
     const roomName = activeRoomName.textContent;
@@ -389,8 +492,11 @@ window.addEventListener('DOMContentLoaded', () => {
       teacherTools.style.display = 'none';
       teacherHint.style.display = 'block';
       renderRooms();
-    } catch (err) { alert('Could not delete room: ' + err.message); }
+    } catch (err) {
+      alert('Could not delete room: ' + err.message);
+    }
   });
+
   document.getElementById('backToRoomsBtn').addEventListener('click', () => {
     detachRoomListeners();
     activeRoomId = null;
@@ -398,6 +504,26 @@ window.addEventListener('DOMContentLoaded', () => {
     renderRooms();
     window.scrollTo({top:0, behavior:'smooth'});
   });
+
+  document.getElementById('copyCodeBtn').addEventListener('click', async () => {
+    const text = studentView.textContent;
+    if (!text || text === '-- Waiting for teacher --') return;
+    const btn = document.getElementById('copyCodeBtn');
+    try {
+      await navigator.clipboard.writeText(text);
+      btn.textContent = 'Copied ✓';
+      setTimeout(() => { btn.textContent = 'Copy code'; }, 1600);
+    } catch (err) {
+      const range = document.createRange();
+      range.selectNodeContents(studentView);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      btn.textContent = 'Select and copy';
+    }
+  });
+
+  // Collapse or reopen the room cards.
   const toggleRoomsBtn = document.getElementById('toggleRoomsBtn');
   const roomListElement = document.getElementById('roomList');
   toggleRoomsBtn.addEventListener('click', () => {
@@ -406,11 +532,22 @@ window.addEventListener('DOMContentLoaded', () => {
     toggleRoomsBtn.textContent = isHidden ? 'Hide rooms' : 'Show rooms';
     toggleRoomsBtn.setAttribute('aria-expanded', String(isHidden));
   });
-  document.getElementById('closeModal').addEventListener('click', () => { modal.style.display = 'none'; modalImg.src = ''; });
-  modal.addEventListener('click', () => { modal.style.display = 'none'; modalImg.src = ''; });
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape') { modal.style.display = 'none'; modalImg.src = ''; }
+
+  document.getElementById('closeModal').addEventListener('click', () => {
+    modal.style.display = 'none';
+    modalImg.src = '';
   });
+  modal.addEventListener('click', () => {
+    modal.style.display = 'none';
+    modalImg.src = '';
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      modal.style.display = 'none';
+      modalImg.src = '';
+    }
+  });
+
   renderRooms();
 });
 </script>
