@@ -7,63 +7,55 @@
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 
 <style>
-body{font-family:Arial,sans-serif;background:#f5f7fb;margin:0;padding:0;color:#263247}
-main.container-fluid{max-width:1440px}
-.student-hero{background:linear-gradient(135deg,#ffffff,#f1f5ff);border:1px solid #e6ebf5;border-radius:18px;padding:26px 22px;margin-top:22px;box-shadow:0 5px 18px rgba(30,55,90,.04)}
-.student-hero h1{font-size:clamp(1.45rem,3vw,2rem);font-weight:700;letter-spacing:-.4px;color:#1f2d45;margin-bottom:8px}
-.student-hero p{color:#6b778c}
-.student-section{background:#fff;border:1px solid #e7ebf2;border-radius:16px;padding:18px;margin-bottom:18px;box-shadow:0 5px 18px rgba(30,55,90,.035)}
-.section-heading{font-size:1rem;font-weight:700;color:#34445d}
-.student-section .section-subtitle{font-size:.83rem;color:#8792a4;margin-top:3px}
-.student-section .room-toolbar{padding-bottom:13px;border-bottom:1px solid #edf0f5;margin-bottom:15px}
-#roomCount{background:#f2f5fa;padding:5px 10px;border-radius:20px;font-weight:600}
-#toggleRoomsBtn{border-radius:8px}
-#roomView{background:#fff;border:1px solid #e7ebf2;border-radius:16px;padding:18px;box-shadow:0 5px 18px rgba(30,55,90,.035)}
-#roomView .room-view-heading{padding-bottom:14px;border-bottom:1px solid #edf0f5;margin-bottom:16px}
-#activeRoomName{font-weight:700;color:#253650;font-size:1.25rem}
-.room-label{display:inline-flex;align-items:center;gap:6px;font-size:.72rem;font-weight:700;letter-spacing:.5px;color:#16845b;background:#eaf8f1;border-radius:20px;padding:5px 10px;margin-bottom:6px}
-.room-label:before{content:'';width:7px;height:7px;background:#20a56b;border-radius:50%}
-#studentView{margin:0;background:#111827;color:#d8f8ee;border:1px solid #273449;border-radius:12px;padding:18px;min-height:240px;max-height:560px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6;font-family:Consolas,Monaco,monospace;font-size:14px;box-shadow:inset 0 1px 5px rgba(0,0,0,.2)}
-#imageBox img{background:#f8fafc;border:1px solid #e8edf4;padding:5px}
-.viewer-toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
-.viewer-caption{font-size:.82rem;font-weight:600;color:#68768b}
-#copyCodeBtn{border-radius:8px}
-#copyCodeBtn:disabled{opacity:.45}
-.note{font-size:.82rem;color:#778397;margin-top:12px;padding:9px 12px;background:#f7f9fc;border-radius:9px}
-h1{text-align:center}
+:root{--ink:#243247;--muted:#718096;--line:#e4e9f0;--surface:#fff;--page:#f6f8fb;--accent:#315f9f}
+*{box-sizing:border-box}
+body{font-family:Arial,Helvetica,sans-serif;background:var(--page);margin:0;color:var(--ink)}
+main.container-fluid{max-width:1360px}
+.navbar{background:#fff!important;border-bottom:1px solid var(--line);box-shadow:0 2px 8px rgba(28,43,64,.035)}
 .navbar-brand img{width:150px;height:auto}
-.navbar{box-shadow:0 2px 4px rgba(0,0,0,.1)}
-textarea{width:100%;height:220px;padding:10px;font-family:monospace;font-size:15px}
-pre{background:#111;color:#2EFFFF;padding:15px;white-space:pre;max-height:400px;overflow:auto;border-radius:6px;font-size:15px;min-height:100px}
-.note{color:#555;margin-top:10px}
-#teacherPanel{display:none;margin:25px auto;max-width:1400px}
-.practice-card{margin-top:40px}
-.practice-card .card{max-width:600px;margin:auto;box-shadow:0 4px 10px rgba(0,0,0,.1)}
-.room-card{border:1px solid #e5eaf1;border-radius:13px;transition:.2s;cursor:pointer;height:100%;background:#fff}
-.room-card:hover{border-color:#9bbcf5;box-shadow:0 8px 22px rgba(35,75,130,.09);transform:translateY(-2px)}
-.room-card.active{border:2px solid #3978df;background:#f5f9ff;box-shadow:0 5px 16px rgba(45,105,205,.10)}
-.room-card .card-body{padding:17px}.room-card .badge{font-weight:600;border:1px solid #e7ebf2;color:#738096!important;background:#f8fafc!important}.room-card.active .badge{background:#e7f0ff!important;color:#2864bd!important;border-color:#d6e5ff}
-.room-title{font-weight:600;font-size:1.05rem;overflow-wrap:anywhere}
-.room-status{font-size:.82rem;color:#6c757d}
-#viewer{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px;align-items:start}
-#viewer.no-image{grid-template-columns:1fr}
-#imageBox{text-align:center;min-width:0}
-#imageBox img{width:100%;max-height:600px;object-fit:contain;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.2);cursor:pointer;transition:.3s}
-#imageBox img:hover{transform:scale(1.02)}
-#imgModal{display:none;position:fixed;z-index:9999;left:0;top:0;width:100vw;height:100vh;background:rgba(0,0,0,.95);align-items:center;justify-content:center}
-#imgModal img{width:100vw;height:100vh;object-fit:contain}
-#imgModal span{position:absolute;top:25px;right:25px;color:white;font-size:28px;font-weight:bold;cursor:pointer;background:rgba(120,120,120,.7);width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:.2s}
-#imgModal span:hover{background:rgba(160,160,160,.9);transform:scale(1.05)}
-#teacherTools{border:1px solid #e5e7eb;border-radius:12px;padding:18px;margin-top:18px}
+.nav-link{color:#526176!important;font-size:.92rem}
+.student-hero{background:#fff;border:1px solid var(--line);border-radius:14px;padding:27px 24px;margin-top:24px}
+.hero-kicker{font-size:.72rem;letter-spacing:1.25px;font-weight:700;color:#718096}
+.student-hero h1{font-size:clamp(1.55rem,3vw,2rem);font-weight:700;letter-spacing:-.45px;color:#22324a;margin:8px 0}
+.student-hero p{color:var(--muted);font-size:.95rem}
+.student-section,#roomView{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:20px;box-shadow:0 3px 12px rgba(31,48,71,.025)}
+.room-toolbar{padding-bottom:15px;border-bottom:1px solid #edf0f4;margin-bottom:16px}
+.section-heading{font-size:1.02rem;font-weight:700;color:#2b3a50}
+.section-subtitle{font-size:.84rem;color:#8290a2;margin-top:4px}
+#roomCount{background:#f2f5f8;color:#68778b!important;padding:5px 10px;border-radius:20px;font-weight:600}
+#toggleRoomsBtn,#copyCodeBtn,#backToRoomsBtn{border-radius:7px;font-size:.82rem}
+.room-card{border:1px solid #e2e7ee;border-radius:11px;transition:border-color .18s ease,box-shadow .18s ease;cursor:pointer;height:100%;background:#fff}
+.room-card:hover{border-color:#9aafca;box-shadow:0 5px 15px rgba(38,64,98,.07)}
+.room-card.active{border:1.5px solid #5279aa;background:#f8fafd;box-shadow:0 3px 12px rgba(45,83,130,.07)}
+.room-card .card-body{padding:17px}
+.room-card .badge{font-size:.67rem;font-weight:600;border:1px solid #e5eaf0;color:#718096!important;background:#f7f9fb!important}
+.room-card.active .badge{background:#edf3fb!important;color:#315f9f!important;border-color:#dce6f3}
+.room-title{font-weight:600;font-size:1rem;color:#2c3b50;overflow-wrap:anywhere}
+.room-status{font-size:.8rem;color:#8290a2}
+.empty-state{border:1px dashed #d2dbe5;border-radius:10px;padding:25px;text-align:center;color:#7b899b;background:#fbfcfd;font-size:.9rem}
 #roomView{display:none}
-.empty-state{border:1px dashed #ced4da;border-radius:12px;padding:28px;text-align:center;color:#6c757d}
-@media(max-width:768px){
-  .student-hero{padding:22px 14px;border-radius:14px}
-  .student-section,#roomView{padding:14px;border-radius:13px}
-  #viewer{grid-template-columns:1fr;gap:12px}
-  #studentView{max-height:400px;min-height:200px;padding:14px;font-size:13px}
-  #imageBox img{max-height:420px}
-}
+.room-view-heading{padding-bottom:15px;border-bottom:1px solid #edf0f4;margin-bottom:17px}
+.room-label{display:block;font-size:.68rem;font-weight:700;letter-spacing:1px;color:#7b899b;margin-bottom:5px}
+#activeRoomName{font-weight:700;color:#26364c;font-size:1.25rem}
+.viewer-toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:11px}
+.viewer-caption{font-size:.74rem;font-weight:700;letter-spacing:.75px;color:#6f7d90}
+#viewer{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:18px;align-items:start}
+#viewer.no-image{grid-template-columns:1fr}
+#studentView{margin:0;background:#172333;color:#e3eaf2;border:1px solid #26384d;border-radius:10px;padding:19px;min-height:245px;max-height:560px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7;font-family:Consolas,Monaco,monospace;font-size:14px}
+#imageBox{min-width:0;text-align:center}
+#imageBox img{width:100%;max-height:600px;object-fit:contain;background:#fbfcfd;border:1px solid #e4e9f0;padding:5px;border-radius:10px;cursor:zoom-in;transition:border-color .18s ease}
+#imageBox img:hover{border-color:#aebdce}
+.note{font-size:.8rem;color:#7b899b;margin-top:12px;padding:10px 12px;background:#f7f9fb;border:1px solid #edf0f4;border-radius:8px}
+#imgModal{display:none;position:fixed;z-index:9999;inset:0;width:100vw;height:100vh;background:rgba(13,22,34,.96);align-items:center;justify-content:center}
+#imgModal img{width:100vw;height:100vh;object-fit:contain}
+#imgModal span{position:absolute;top:20px;right:22px;color:#fff;font-size:27px;font-weight:400;cursor:pointer;background:rgba(255,255,255,.13);width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+#teacherPanel{display:none;margin:25px auto;max-width:1360px}
+#teacherTools{border:1px solid var(--line);border-radius:11px;padding:18px;margin-top:18px;background:#fff}
+textarea{width:100%;height:220px;padding:10px;font-family:monospace;font-size:15px}
+.practice-card{margin:32px auto 24px}
+.practice-card .card{max-width:560px;margin:auto;border:1px solid var(--line);border-radius:12px;box-shadow:none;overflow:hidden}
+.practice-card .card-header{background:#f1f4f8!important;color:#34445a!important;border-bottom:1px solid var(--line);font-weight:600}
+@media(max-width:768px){.student-hero{padding:22px 16px;border-radius:12px}.student-section,#roomView{padding:15px;border-radius:12px}#viewer{grid-template-columns:1fr;gap:13px}#studentView{max-height:420px;min-height:200px;padding:15px;font-size:13px}#imageBox img{max-height:420px}.navbar-brand img{width:132px}}
 </style>
 </head>
 <body>
@@ -86,14 +78,14 @@ pre{background:#111;color:#2EFFFF;padding:15px;white-space:pre;max-height:400px;
 
 <main class="container-fluid px-3 px-md-4">
   <div class="student-hero text-center">
-    <div class="small text-primary fw-semibold mb-2">ABHRAINSIGHT • STUDENT WORKSPACE</div>
-    <h1>📡 Live Console</h1>
-    <p class="mb-0">Choose your class or room to view the latest code, tasks and shared images.</p>
+    <div class="hero-kicker">ABHRAINSIGHT&nbsp; / &nbsp;LIVE SESSION</div>
+    <h1>Live Console</h1>
+    <p class="mb-0">Access code, instructions and reference material shared by the teacher.</p>
   </div>
 
   <section class="student-section mt-4">
     <div class="room-toolbar d-flex justify-content-between align-items-center flex-wrap gap-2">
-      <div><h5 class="section-heading mb-0">Your Rooms</h5><div class="section-subtitle">Select a room to open its live classroom feed.</div></div>
+      <div><h5 class="section-heading mb-0">Available Rooms</h5><div class="section-subtitle">Select a room to view the material shared for your class.</div></div>
       <div class="d-flex align-items-center gap-2">
         <span id="roomCount" class="small text-muted">Loading rooms...</span>
         <button id="toggleRoomsBtn" type="button" class="btn btn-sm btn-outline-secondary"
@@ -107,15 +99,15 @@ pre{background:#111;color:#2EFFFF;padding:15px;white-space:pre;max-height:400px;
 
   <section id="roomView" class="mb-4">
     <div class="room-view-heading d-flex justify-content-between align-items-center flex-wrap gap-2">
-      <div><div class="room-label">LIVE ROOM</div><h4 id="activeRoomName" class="mb-0"></h4></div>
-      <button id="backToRoomsBtn" class="btn btn-sm btn-outline-secondary">← All Rooms</button>
+      <div><div class="room-label">SELECTED ROOM</div><h4 id="activeRoomName" class="mb-0"></h4></div>
+      <button id="backToRoomsBtn" class="btn btn-sm btn-outline-secondary">All rooms</button>
     </div>
-    <div class="viewer-toolbar"><span class="viewer-caption">TEACHER'S LIVE CONTENT</span><button id="copyCodeBtn" type="button" class="btn btn-sm btn-outline-primary" disabled>Copy code</button></div>
+    <div class="viewer-toolbar"><span class="viewer-caption">SHARED MATERIAL</span><button id="copyCodeBtn" type="button" class="btn btn-sm btn-outline-primary" disabled>Copy content</button></div>
     <div id="viewer" class="no-image">
-      <pre id="studentView">-- Waiting for teacher --</pre>
+      <pre id="studentView">Waiting for material from the teacher.</pre>
       <div id="imageBox"></div>
     </div>
-    <div class="note">Tip: Use <b>Copy code</b> to copy the shared text. Tap the image to view it full screen.</div>
+    <div class="note">Tip: Use <b>Copy content</b> to copy the shared text. Tap the image to view it full screen.</div>
   </section>
 
   <section id="teacherPanel">
@@ -215,10 +207,16 @@ window.addEventListener('DOMContentLoaded', () => {
 
   // Teacher identity must match the UID in Firebase Realtime Database Rules.
   const TEACHER_EMAIL = 'abhradeepdas75@gmail.com';
-  const TEACHER_UID = 'Vc0yDEGUljaZFlLECL6BoZCDq8C3';
-  // This PIN is an extra screen lock. Firebase Auth + Database Rules provide
-  // the actual database security; a PIN stored in browser code is not secret.
-  const TEACHER_PIN = '4321ab';
+  const TEACHER_UID = 'rjwg8nHP9ASVF9vsuUzuWNprxj23';
+  const TEACHER_PIN_HASH = 'ecdb693d9b62b5b369eee8cdef4959d57f0a505765b0fe268b0ff12ced3daab4';
+
+  async function verifyTeacherPin(pin) {
+    const data = new TextEncoder().encode(pin);
+    const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+    const hashArray = Array.from(new Uint8Array(hashBuffer));
+    const hash = hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+    return hash === TEACHER_PIN_HASH;
+  }
 
   function openTeacherPanel() {
     isTeacher = true;
@@ -227,12 +225,11 @@ window.addEventListener('DOMContentLoaded', () => {
     renderRooms();
   }
 
-  // Teacher mode: PIN each visit, then use the saved Firebase Auth session.
-  // Email/password is requested only when no authorised Firebase session exists.
+  // Teacher mode: verify the PIN, then authenticate the Firebase teacher account.
   if (mode === 'teacher') {
     (async () => {
       const enteredPin = prompt('Enter teacher PIN:');
-      if (enteredPin !== TEACHER_PIN) {
+      if (!(await verifyTeacherPin(enteredPin || ''))) {
         alert('Incorrect PIN. Teacher access denied.');
         return;
       }
@@ -269,7 +266,11 @@ window.addEventListener('DOMContentLoaded', () => {
         openTeacherPanel();
       } catch (err) {
         console.error('Teacher authentication error:', err);
-        alert('Teacher sign-in failed: ' + (err.message || 'Check Firebase Authentication setup.'));
+        alert(
+          'Teacher sign-in failed!\n\n' +
+          'Error Code: ' + (err.code || 'Unknown') + '\n' +
+          'Message: ' + (err.message || 'Check Firebase Authentication setup.')
+        );
       }
     })();
   }
@@ -305,7 +306,7 @@ window.addEventListener('DOMContentLoaded', () => {
     roomView.style.display = 'block';
     teacherTools.style.display = isTeacher ? 'block' : 'none';
     teacherHint.style.display = isTeacher ? 'none' : 'block';
-    studentView.textContent = '-- Waiting for teacher --';
+    studentView.textContent = 'Waiting for material from the teacher.';
     imageBox.innerHTML = '';
     viewer.classList.add('no-image');
 
@@ -314,10 +315,10 @@ window.addEventListener('DOMContentLoaded', () => {
 
     codeListener = snap => {
       const data = snap.val();
-      studentView.textContent = data && data.text ? data.text : '-- Waiting for teacher --';
+      studentView.textContent = data && data.text ? data.text : 'Waiting for material from the teacher.';
       const copyBtn = document.getElementById('copyCodeBtn');
       copyBtn.disabled = !(data && data.text);
-      copyBtn.textContent = 'Copy code';
+      copyBtn.textContent = 'Copy content';
     };
     imageListener = snap => {
       const data = snap.val();
@@ -375,7 +376,7 @@ window.addEventListener('DOMContentLoaded', () => {
             <div class="room-title">${escapeHtml(room.name)}</div>
             <span class="badge text-bg-light">Room</span>
           </div>
-          <div class="room-status mt-2">Open live console →</div>
+          <div class="room-status mt-2">Select to view shared material</div>
         </div>`;
         card.addEventListener('click', () => openRoom(id, room.name));
         card.addEventListener('keydown', e => {
@@ -507,12 +508,12 @@ window.addEventListener('DOMContentLoaded', () => {
 
   document.getElementById('copyCodeBtn').addEventListener('click', async () => {
     const text = studentView.textContent;
-    if (!text || text === '-- Waiting for teacher --') return;
+    if (!text || text === 'Waiting for material from the teacher.') return;
     const btn = document.getElementById('copyCodeBtn');
     try {
       await navigator.clipboard.writeText(text);
       btn.textContent = 'Copied ✓';
-      setTimeout(() => { btn.textContent = 'Copy code'; }, 1600);
+      setTimeout(() => { btn.textContent = 'Copy content'; }, 1600);
     } catch (err) {
       const range = document.createRange();
       range.selectNodeContents(studentView);
