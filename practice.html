@@ -131,7 +131,7 @@ textarea{width:100%;height:220px;padding:10px;font-family:monospace;font-size:15
     </div>
     <div class="viewer-toolbar"><span class="viewer-caption">STUDENT VIEW</span><button id="copyCodeBtn" type="button" class="btn btn-sm btn-outline-primary" disabled>Copy content</button></div>
     <div id="viewer" class="no-image">
-      <pre id="studentView">Waiting for material from the teacher.</pre>
+      <pre id="studentView">Waiting for material from your teacher.</pre>
       <div id="imageBox"></div>
     </div>
     <div class="note">Use “Copy content” to copy the displayed text. Select the reference image to view it at full size.</div>
@@ -527,22 +527,30 @@ const greeting = "Just wanted to send you a little New Year wish before we get b
       alert('Room could not be created: ' + err.message);
     }
   });
+document.getElementById('sendBtn').addEventListener('click', async () => {
+  if (!isTeacher) return alert('Not in teacher mode');
+  if (!activeRoomId || !activeCodeRef) return alert('Select a room first.');
 
-  document.getElementById('sendBtn').addEventListener('click', async () => {
-    if (!isTeacher) return alert('Not in teacher mode');
-    if (!activeRoomId || !activeCodeRef) return alert('Select a room first.');
-    const newText = teacherBox.value;
-    if (!newText.trim()) return alert('Type code or instructions first.');
-    try {
-      await activeCodeRef.transaction(oldVal => {
-        const oldText = oldVal && oldVal.text ? oldVal.text : '';
-        return {text: oldText ? oldText + '\\n\\n' + newText : newText};
-      });
-      teacherBox.value = '';
-    } catch (err) {
-      alert('Could not send: ' + err.message);
-    }
-  });
+  const newText = teacherBox.value;
+  if (!newText.trim()) return alert('Type code or instructions first.');
+
+  try {
+    await activeCodeRef.transaction(oldVal => {
+      const oldText = oldVal && oldVal.text ? oldVal.text : '';
+
+      return {
+        text: oldText
+          ? oldText.replace(/\s+$/, '') + '\n\n' + newText.trimStart()
+          : newText
+      };
+    });
+
+    teacherBox.value = '';
+  } catch (err) {
+    console.error('Append error:', err);
+    alert('Could not send: ' + err.message);
+  }
+});
 
   document.getElementById('clearBtn').addEventListener('click', async () => {
     if (!isTeacher || !activeCodeRef) return;
@@ -616,7 +624,7 @@ const greeting = "Just wanted to send you a little New Year wish before we get b
 
   document.getElementById('copyCodeBtn').addEventListener('click', async () => {
     const text = studentView.textContent;
-    if (!text || text === 'Waiting for material from the teacher.') return;
+    if (!text || text === 'Waiting for material from you teacher.') return;
     const btn = document.getElementById('copyCodeBtn');
     try {
       await navigator.clipboard.writeText(text);
