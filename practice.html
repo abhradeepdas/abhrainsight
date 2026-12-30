@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <title>Live Console | AbhraInsight</title>
+    <link rel="icon" type="image/png" href="my_logo.png">
+
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 
@@ -18,6 +20,29 @@ main.container-fluid{max-width:1600px}
 .hero-kicker{font-size:.72rem;letter-spacing:1.25px;font-weight:700;color:#718096}
 .student-hero h1{font-size:clamp(1.55rem,3vw,2rem);font-weight:700;letter-spacing:-.45px;color:#22324a;margin:8px 0}
 .student-hero p{color:var(--muted);font-size:.95rem}
+.new-year-trigger{display:none!important;position:fixed;right:24px;bottom:26px;z-index:1050;width:54px;height:54px;padding:0;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;background:linear-gradient(145deg,#426b9e,#203e68);border:1px solid rgba(255,255,255,.75);box-shadow:0 8px 24px rgba(30,58,92,.24),inset 0 1px 0 rgba(255,255,255,.25);font-size:0;cursor:pointer;animation:surpriseDrift 5.8s ease-in-out infinite;transition:top .65s cubic-bezier(.2,.8,.2,1),left .65s cubic-bezier(.2,.8,.2,1),right .65s cubic-bezier(.2,.8,.2,1),bottom .65s cubic-bezier(.2,.8,.2,1),background .35s ease,box-shadow .25s ease,transform .25s ease}
+.new-year-trigger:before{content:'✦';font-size:23px;line-height:1;color:#f8e6b2;text-shadow:0 1px 8px rgba(255,255,255,.35)}
+.new-year-trigger:after{content:attr(data-hint);position:absolute;right:64px;white-space:nowrap;background:#fff;color:#40536c;border:1px solid #e4eaf1;border-radius:7px;padding:6px 9px;font-size:11px;font-weight:600;letter-spacing:.15px;box-shadow:0 4px 14px rgba(25,43,67,.09);opacity:0;transform:translateX(5px);pointer-events:none;transition:all .2s ease}
+.new-year-trigger:hover{transform:scale(1.07);box-shadow:0 11px 28px rgba(30,58,92,.3)}
+.new-year-trigger:hover:after,.new-year-trigger:focus-visible:after{opacity:1;transform:translateX(0)}
+@keyframes surpriseDrift{0%,100%{transform:translate3d(0,0,0)}25%{transform:translate3d(-5px,-8px,0)}52%{transform:translate3d(2px,-3px,0)}76%{transform:translate3d(-3px,5px,0)}}
+#newYearModal{display:none;position:fixed;inset:0;z-index:11000;background:rgba(13,25,42,.72);backdrop-filter:blur(5px);align-items:center;justify-content:center;padding:18px}
+.new-year-card{position:relative;overflow:hidden;width:min(100%,570px);border-radius:22px;background:linear-gradient(145deg,#fff 0%,#f5f8ff 100%);padding:clamp(25px,5vw,42px);text-align:center;box-shadow:0 25px 80px rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.8);animation:newYearPop .35s ease-out}
+.new-year-card:before,.new-year-card:after{content:'✦  ✧  ✦  ✧  ✦';position:absolute;left:0;right:0;color:#d4a64b;letter-spacing:17px;font-size:16px;opacity:.65;pointer-events:none}
+.new-year-card:before{top:13px}.new-year-card:after{bottom:13px}
+.new-year-burst{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+.new-year-burst i{position:absolute;left:50%;top:50%;width:7px;height:7px;border-radius:50%;background:#d8ad58;opacity:0;box-shadow:0 0 10px rgba(216,173,88,.65)}
+.new-year-card.bursting .new-year-burst i{animation:burstSpark .75s ease-out both}
+.new-year-burst i:nth-child(1){--bx:-145px;--by:-105px}.new-year-burst i:nth-child(2){--bx:-70px;--by:-145px}.new-year-burst i:nth-child(3){--bx:75px;--by:-135px}.new-year-burst i:nth-child(4){--bx:150px;--by:-70px}.new-year-burst i:nth-child(5){--bx:145px;--by:95px}.new-year-burst i:nth-child(6){--bx:35px;--by:145px}.new-year-burst i:nth-child(7){--bx:-115px;--by:125px}.new-year-burst i:nth-child(8){--bx:-155px;--by:25px}
+@keyframes burstSpark{0%{opacity:0;transform:translate(-50%,-50%) scale(.25)}18%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--bx)),calc(-50% + var(--by))) scale(1.15)}}
+.new-year-eyebrow{font-size:.7rem;letter-spacing:2px;font-weight:800;color:#647b9c}
+.new-year-number{font-size:clamp(3.2rem,12vw,5.4rem);line-height:1;font-weight:800;letter-spacing:-4px;color:#244d80;margin:12px 0 17px;text-shadow:0 4px 0 #e3ebf7}
+.new-year-card h2{font-size:1.35rem;font-weight:750;color:#263b59;margin-bottom:14px}
+.new-year-card p{color:#586a81;line-height:1.75;font-size:.96rem;margin-bottom:12px}
+.new-year-signoff{font-weight:700;color:#294d78!important;margin-top:20px!important}
+.new-year-close{position:absolute;right:13px;top:12px;border:0;background:#e9eef6;color:#425671;border-radius:50%;width:34px;height:34px;font-size:21px;line-height:1;z-index:2}
+@keyframes newYearPop{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes newYearSparkle{0%,100%{transform:translateY(0) rotate(0);opacity:.35}50%{transform:translateY(-8px) rotate(15deg);opacity:1}}
 .student-section,#roomView{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:20px;box-shadow:0 3px 12px rgba(31,48,71,.025)}
 .room-toolbar{padding-bottom:15px;border-bottom:1px solid #edf0f4;margin-bottom:16px}
 .section-heading{font-size:1.02rem;font-weight:700;color:#2b3a50}
@@ -34,7 +59,9 @@ main.container-fluid{max-width:1600px}
 .room-status{font-size:.8rem;color:#8290a2}
 .empty-state{border:1px dashed #d2dbe5;border-radius:10px;padding:25px;text-align:center;color:#7b899b;background:#fbfcfd;font-size:.9rem}
 #roomView{display:none}
-.room-view-heading{padding-bottom:15px;border-bottom:1px solid #edf0f4;margin-bottom:17px}
+.room-view-heading{padding:14px 0 15px;border-bottom:1px solid #edf0f4;margin-bottom:17px}
+/* Student room title remains visible while scrolling through shared material. */
+#roomView.student-room-sticky .room-view-heading{position:sticky;top:56px;z-index:1020;background:#fff;padding:14px 0 15px;box-shadow:0 7px 10px -10px rgba(31,48,71,.28)}
 .room-label{display:block;font-size:.68rem;font-weight:700;letter-spacing:1px;color:#7b899b;margin-bottom:5px}
 #activeRoomName{font-weight:700;color:#26364c;font-size:1.25rem}
 .viewer-toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:11px}
@@ -55,7 +82,7 @@ textarea{width:100%;height:220px;padding:10px;font-family:monospace;font-size:15
 .practice-card{margin:32px auto 24px}
 .practice-card .card{max-width:560px;margin:auto;border:1px solid var(--line);border-radius:12px;box-shadow:none;overflow:hidden}
 .practice-card .card-header{background:#f1f4f8!important;color:#34445a!important;border-bottom:1px solid var(--line);font-weight:600}
-@media(max-width:768px){.student-hero{padding:22px 16px;border-radius:12px}.student-section,#roomView{padding:15px;border-radius:12px}#viewer{grid-template-columns:1fr;gap:13px}#studentView{max-height:65vh;min-height:360px;padding:16px;font-size:13px}#imageBox img{max-height:55vh}.navbar-brand img{width:132px}}
+@media(max-width:768px){.new-year-trigger{right:16px;bottom:18px;width:49px;height:49px}.new-year-trigger:after{display:none}.student-hero{padding:22px 16px;border-radius:12px}.student-section,#roomView{padding:15px;border-radius:12px}#viewer{grid-template-columns:1fr;gap:13px}#studentView{max-height:65vh;min-height:360px;padding:16px;font-size:13px}#imageBox img{max-height:55vh}.navbar-brand img{width:132px}}
 </style>
 </head>
 <body>
@@ -80,7 +107,7 @@ textarea{width:100%;height:220px;padding:10px;font-family:monospace;font-size:15
   <div class="student-hero text-center">
     <div class="hero-kicker">ABHRAINSIGHT&nbsp; / &nbsp;LIVE SESSION</div>
     <h1>Live Console</h1>
-    
+    <p class="mb-3">Access code, instructions and reference material shared by your sir.</p>
   </div>
 
   <section class="student-section mt-4">
@@ -102,9 +129,9 @@ textarea{width:100%;height:220px;padding:10px;font-family:monospace;font-size:15
       <div><div class="room-label">SELECTED ROOM</div><h4 id="activeRoomName" class="mb-0"></h4></div>
       <button id="backToRoomsBtn" class="btn btn-sm btn-outline-secondary">All rooms</button>
     </div>
-    <div class="viewer-toolbar"><span class="viewer-caption">Student View</span><button id="copyCodeBtn" type="button" class="btn btn-sm btn-outline-primary" disabled>Copy content</button></div>
+    <div class="viewer-toolbar"><span class="viewer-caption">STUDENT VIEW</span><button id="copyCodeBtn" type="button" class="btn btn-sm btn-outline-primary" disabled>Copy content</button></div>
     <div id="viewer" class="no-image">
-      <pre id="studentView">Waiting for your teacher.</pre>
+      <pre id="studentView">Waiting for material from the teacher.</pre>
       <div id="imageBox"></div>
     </div>
     <div class="note">Use “Copy content” to copy the displayed text. Select the reference image to view it at full size.</div>
@@ -148,6 +175,43 @@ textarea{width:100%;height:220px;padding:10px;font-family:monospace;font-size:15
 <div id="imgModal">
   <span id="closeModal">&times;</span>
   <img id="modalImg" alt="fullscreen image">
+</div>
+
+<button id="newYearBtn" type="button" class="btn new-year-trigger" aria-label="A little surprise" data-hint="A little surprise" title="A little surprise"></button>
+
+<div id="newYearModal" role="dialog" aria-modal="true" aria-labelledby="newYearTitle">
+  <div class="new-year-card">
+    <div class="new-year-burst" aria-hidden="true">
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+    </div>
+
+    <button id="closeNewYear" class="new-year-close" type="button" aria-label="Close">&times;</button>
+
+    <div class="new-year-eyebrow">Hi This is me Abhradeep</div>
+
+    <div class="new-year-number">2027</div>
+
+    <h2 id="newYearTitle">What's up, Jakak!</h2>
+
+    <p id="newYearGreeting">
+        
+    </p>
+
+    <p>
+        I hope 2027 brings you lots of good moments, new things to learn, and plenty of reasons to feel proud of yourself. Keep asking questions, keep trying, and don't get discouraged if something takes a little time to understand.
+    </p>
+
+    <p>
+        Enjoy the year, take care of yourself, and give your best in whatever you do. I'll always be cheering you on.
+    </p>
+
+    <p>Have a lovely year ahead!</p>
+
+    <p class="new-year-signoff">
+        With best wishes,<br>
+        <strong>Your Sir, Abhradeep Das</strong>
+    </p>
+</div>
 </div>
 
 <div class="container practice-card">
@@ -220,6 +284,7 @@ window.addEventListener('DOMContentLoaded', () => {
 
   function openTeacherPanel() {
     isTeacher = true;
+    document.getElementById('newYearBtn').style.display = 'none';
     teacherPanel.style.display = 'block';
     teacherHint.textContent = 'Teacher session active. Select or create a room to send materials.';
     renderRooms();
@@ -300,12 +365,42 @@ window.addEventListener('DOMContentLoaded', () => {
 
   function openRoom(roomId, roomName) {
     detachRoomListeners();
+
     activeRoomId = roomId;
     activeRoomName.textContent = roomName || roomId;
+
+    const surpriseName = (roomName || roomId || '').trim();
+
+    // Update the personalized New Year greeting for this room.
+    document.getElementById('newYearTitle').textContent = surpriseName
+      ? `Hey ${surpriseName}! Happy New Year!`
+      : 'Hey there! Happy New Year!';
+const greeting = "Just wanted to send you a little New Year wish before we get busy with these lessons again.";
+    const newYearTitle = document.getElementById('newYearTitle');
+    const newYearGreeting = document.getElementById('newYearGreeting');
+    newYearGreeting.textContent = greeting;
+    // Refresh cached text too, so reopening another room cannot reuse stale text.
+    newYearTitle.dataset.fullText = newYearTitle.textContent;
+    newYearGreeting.dataset.fullText = greeting;
+
+    // Show the surprise button only after a student opens a room.
+    if (isTeacher) {
+      newYearBtn.style.setProperty('display', 'none', 'important');
+    } else {
+      resetSurpriseButton();
+      newYearBtn.title = surpriseName
+        ? `A little note for ${surpriseName}`
+        : 'A little note for you';
+      newYearBtn.style.setProperty('display', 'flex', 'important');
+    }
+
     teacherRoomName.textContent = roomName || roomId;
     roomView.style.display = 'block';
+    roomView.classList.toggle('student-room-sticky', !isTeacher);
     teacherTools.style.display = isTeacher ? 'block' : 'none';
     teacherHint.style.display = isTeacher ? 'none' : 'block';
+
+    // Reset the material from the previously selected room.
     studentView.textContent = 'Waiting for material from the teacher.';
     imageBox.innerHTML = '';
     viewer.classList.add('no-image');
@@ -315,18 +410,28 @@ window.addEventListener('DOMContentLoaded', () => {
 
     codeListener = snap => {
       const data = snap.val();
-      studentView.textContent = data && data.text ? data.text : 'Waiting for material from the teacher.';
+      const hasText = !!(data && data.text);
+
+      studentView.textContent = hasText
+        ? data.text
+        : 'Waiting for material from the teacher.';
+
       const copyBtn = document.getElementById('copyCodeBtn');
-      copyBtn.disabled = !(data && data.text);
-      copyBtn.textContent = 'Copy content';
+      if (copyBtn) {
+        copyBtn.disabled = !hasText;
+        copyBtn.textContent = 'Copy content';
+      }
     };
+
     imageListener = snap => {
       const data = snap.val();
       imageBox.innerHTML = '';
+
       if (!data || !data.data) {
         viewer.classList.add('no-image');
         return;
       }
+
       viewer.classList.remove('no-image');
       const img = document.createElement('img');
       img.src = data.data;
@@ -342,12 +447,13 @@ window.addEventListener('DOMContentLoaded', () => {
       console.error(err);
       studentView.textContent = 'Unable to load this room. Check Firebase Database Rules.';
     });
+
     activeImageRef.on('value', imageListener, err => {
       console.error(err);
       imageBox.innerHTML = '<p class="text-danger small">Unable to load image.</p>';
     });
 
-    document.getElementById('roomView').scrollIntoView({behavior:'smooth', block:'start'});
+    roomView.scrollIntoView({ behavior: 'smooth', block: 'start' });
     renderRooms();
   }
 
@@ -501,6 +607,8 @@ window.addEventListener('DOMContentLoaded', () => {
   document.getElementById('backToRoomsBtn').addEventListener('click', () => {
     detachRoomListeners();
     activeRoomId = null;
+    newYearBtn.style.setProperty('display', 'none', 'important');
+    resetSurpriseButton();
     roomView.style.display = 'none';
     renderRooms();
     window.scrollTo({top:0, behavior:'smooth'});
@@ -548,6 +656,199 @@ window.addEventListener('DOMContentLoaded', () => {
       modalImg.src = '';
     }
   });
+
+  const newYearModal = document.getElementById('newYearModal');
+  const newYearBtn = document.getElementById('newYearBtn');
+  newYearBtn.style.setProperty('display', 'none', 'important');
+  const closeNewYear = document.getElementById('closeNewYear');
+  const newYearCard = newYearModal.querySelector('.new-year-card');
+  function closeNewYearMessage(){ newYearModal.style.display = 'none'; newYearCard.classList.remove('bursting'); }
+
+  const surpriseSteps = [
+    { hint: 'Now click me again', color: 'linear-gradient(145deg,#477b72,#24584f)', position: { top: '18%', left: '24px' } },
+    { hint: 'Oops, okay… click me once again', color: 'linear-gradient(145deg,#a36b45,#75442c)', position: { top: '42%', left: 'auto', right: '24px' } },
+    { hint: 'One last click… promise!', color: 'linear-gradient(145deg,#8667a9,#554078)', position: { top: 'auto', left: '22%', right: 'auto', bottom: '24px' } }
+  ];
+
+let surpriseClicks = 0;
+
+const surpriseHints = [
+  "Now click me again!",
+  "Oops! Okay, one more time!",
+  "One last click... promise!"
+];
+
+const surpriseColors = [
+  "linear-gradient(145deg,#477b72,#24584f)",
+  "linear-gradient(145deg,#a36b45,#75442c)",
+  "linear-gradient(145deg,#8667a9,#554078)"
+];
+
+let typingSequence = 0;
+
+function resetSurpriseButton() {
+  surpriseClicks = 0;
+
+  newYearBtn.style.position = "fixed";
+  newYearBtn.style.left = "auto";
+  newYearBtn.style.top = "auto";
+  newYearBtn.style.right = "24px";
+  newYearBtn.style.bottom = "26px";
+
+  newYearBtn.style.width = "54px";
+  newYearBtn.style.height = "54px";
+  newYearBtn.style.transform = "scale(1)";
+
+  newYearBtn.style.background =
+    "linear-gradient(145deg,#426b9e,#203e68)";
+
+  newYearBtn.dataset.hint = "A little surprise";
+}
+
+function moveSurpriseButton(index) {
+  const size = 54 + index * 7;
+  const margin = 20;
+
+  const maxX = Math.max(
+    margin,
+    window.innerWidth - size - margin
+  );
+
+  const maxY = Math.max(
+    margin,
+    window.innerHeight - size - margin
+  );
+
+  const positions = [
+    { x: 0.18, y: 0.20 },
+    { x: 0.75, y: 0.48 },
+    { x: 0.30, y: 0.75 }
+  ];
+
+  const position = positions[index - 1];
+
+  const x = Math.min(
+    maxX,
+    Math.max(margin, position.x * maxX)
+  );
+
+  const y = Math.min(
+    maxY,
+    Math.max(margin, position.y * maxY)
+  );
+
+  newYearBtn.style.left = `${x}px`;
+  newYearBtn.style.top = `${y}px`;
+  newYearBtn.style.right = "auto";
+  newYearBtn.style.bottom = "auto";
+
+  newYearBtn.style.width = `${size}px`;
+  newYearBtn.style.height = `${size}px`;
+}
+
+function typeSurpriseMessage() {
+  const sequence = ++typingSequence;
+
+  const elements = [
+    document.getElementById("newYearTitle"),
+    document.getElementById("newYearGreeting"),
+    // Exclude the greeting paragraph because it is already listed above.
+    ...newYearCard.querySelectorAll("p:not(#newYearGreeting)")
+  ];
+
+  const messages = elements.map(el =>
+    el.dataset.fullText || el.textContent
+  );
+
+  elements.forEach((el, i) => {
+    el.dataset.fullText = messages[i];
+    el.textContent = "";
+  });
+
+  let elementIndex = 0;
+  let characterIndex = 0;
+
+  function typeNext() {
+    if (sequence !== typingSequence) return;
+
+    if (elementIndex >= elements.length) return;
+
+    const element = elements[elementIndex];
+    const message = messages[elementIndex];
+
+    if (characterIndex < message.length) {
+      element.textContent += message[characterIndex];
+      characterIndex++;
+
+      setTimeout(typeNext, 20);
+    } else {
+      elementIndex++;
+      characterIndex = 0;
+
+      setTimeout(typeNext, 250);
+    }
+  }
+
+  typeNext();
+}
+
+newYearBtn.addEventListener("click", function () {
+
+  surpriseClicks++;
+
+  if (surpriseClicks <= 3) {
+
+    this.dataset.hint = surpriseHints[surpriseClicks - 1];
+
+    this.style.background =
+      surpriseColors[surpriseClicks - 1];
+
+    moveSurpriseButton(surpriseClicks);
+
+    this.animate(
+      [
+        { transform: "scale(1)" },
+        { transform: "scale(1.2) rotate(12deg)" },
+        { transform: "scale(1)" }
+      ],
+      {
+        duration: 550,
+        easing: "ease-out"
+      }
+    );
+
+    return;
+  }
+
+  // FINAL CLICK: restore original position FIRST.
+  resetSurpriseButton();
+
+  // Open the surprise message.
+  newYearModal.style.display = "flex";
+
+  newYearCard.classList.remove("bursting");
+
+  void newYearCard.offsetWidth;
+
+  newYearCard.classList.add("bursting");
+
+  typeSurpriseMessage();
+
+});
+
+closeNewYear.addEventListener("click", function () {
+
+  typingSequence++;
+
+  newYearModal.style.display = "none";
+
+  newYearCard.classList.remove("bursting");
+
+  resetSurpriseButton();
+
+});
+  newYearModal.addEventListener('click', e => { if (e.target === newYearModal) closeNewYearMessage(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeNewYearMessage(); });
 
   renderRooms();
 });
