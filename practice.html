@@ -527,28 +527,51 @@ const greeting = "Just wanted to send you a little New Year wish before we get b
       alert('Room could not be created: ' + err.message);
     }
   });
-document.getElementById('sendBtn').addEventListener('click', async () => {
+const sendBtn = document.getElementById('sendBtn');
+
+sendBtn.addEventListener('click', async () => {
   if (!isTeacher) return alert('Not in teacher mode');
-  if (!activeRoomId || !activeCodeRef) return alert('Select a room first.');
+  if (!activeRoomId || !activeCodeRef) {
+    return alert('Select a room first.');
+  }
 
   const newText = teacherBox.value;
-  if (!newText.trim()) return alert('Type code or instructions first.');
+
+  if (!newText.trim()) {
+    return alert('Type code or instructions first.');
+  }
+
+  sendBtn.disabled = true;
 
   try {
-    await activeCodeRef.transaction(oldVal => {
-      const oldText = oldVal && oldVal.text ? oldVal.text : '';
+    const roomCodeRef = activeCodeRef;
+
+    const result = await roomCodeRef.transaction(oldVal => {
+      const oldText =
+        oldVal && typeof oldVal.text === 'string'
+          ? oldVal.text
+          : '';
 
       return {
         text: oldText
-          ? oldText.replace(/\s+$/, '') + '\n\n' + newText.trimStart()
+          ? oldText.replace(/\s+$/, '') + '\n\n' + newText
           : newText
       };
     });
 
+    if (!result.committed) {
+      alert('Append was not committed. Please try again.');
+      return;
+    }
+
     teacherBox.value = '';
+
   } catch (err) {
     console.error('Append error:', err);
     alert('Could not send: ' + err.message);
+
+  } finally {
+    sendBtn.disabled = false;
   }
 });
 
